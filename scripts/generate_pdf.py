@@ -1,5 +1,5 @@
 """
-Genera el PDF de documentacion de Havi — Datathon Hey Banco 2026
+Genera el PDF de documentacion de Havi 360 — Datathon Hey Banco 2026
 Ejecutar: python generate_pdf.py
 """
 from reportlab.lib.pagesizes import A4
@@ -86,7 +86,7 @@ def card_table(rows, widths, hdr_bg=C_DARK):
 
 # ── Chat bubble helpers ──────────────────────────────────────────
 def bubble_ai(text):
-    """Burbuja del asistente Havi (izquierda, oscura)."""
+    """Burbuja del asistente Havi 360 (izquierda, oscura)."""
     inner = Table(
         [[Paragraph(text, S("BAI", fontSize=9, leading=14, textColor=C_WHITE))]],
         colWidths=[10.5*cm]
@@ -157,9 +157,9 @@ def chat_box(exchanges, bg=C_BG_CHAT):
     return t
 
 def contrast_box(sin_havi, con_havi):
-    """Caja de contraste Sin Havi vs Con Havi."""
+    """Caja de contraste Sin Havi 360 vs Con Havi 360."""
     sin = Table(
-        [[Paragraph("❌  Sin Havi", S("SHT", fontSize=10, textColor=C_WHITE, fontName="Helvetica-Bold"))],
+        [[Paragraph("❌  Sin Havi 360", S("SHT", fontSize=10, textColor=C_WHITE, fontName="Helvetica-Bold"))],
          [Paragraph(sin_havi, S("SHD", fontSize=9, leading=13, textColor=C_LIGHT))]],
         colWidths=[(W - 4*cm) / 2 - 0.3*cm]
     )
@@ -187,7 +187,7 @@ def contrast_box(sin_havi, con_havi):
     return outer
 
 def radar_box(items, color):
-    """Caja de lo que Havi ya sabe (Motor 360°)."""
+    """Caja de lo que Havi 360 ya sabe (Motor 360°)."""
     rows = []
     for label, value in items:
         rows.append([
@@ -255,7 +255,7 @@ def build_cover():
     e.append(Paragraph("Hey Banco  ·  Datathon 2026", S("Logo", fontSize=12,
         textColor=C_GRAY, alignment=TA_CENTER)))
     e.append(sp(18))
-    e.append(Paragraph("Havi", S("Title", fontSize=60, leading=64, textColor=C_DARK,
+    e.append(Paragraph("Havi 360", S("Title", fontSize=60, leading=64, textColor=C_DARK,
         fontName="Helvetica-Bold", alignment=TA_CENTER)))
     e.append(Paragraph(C("Asistente de Bienestar Financiero", "#7c5cfc"),
         S("Sub", fontSize=18, leading=24, textColor=C_PURPLE,
@@ -287,9 +287,9 @@ def build_cover():
 
 def build_executive_summary():
     e = []
-    e += section_title("¿Qué es Havi?")
+    e += section_title("¿Qué es Havi 360?")
     e.append(Paragraph(
-        "Havi es el asistente conversacional de bienestar financiero de <b>Hey Banco</b>, "
+        "Havi 360 es el asistente conversacional de bienestar financiero de <b>Hey Banco</b>, "
         "impulsado por Gemini 2.5 Flash y un Motor de Personalización 360° pre-computado con ML. "
         "Cada conversación se construye sobre un perfil individual que combina datos financieros reales, "
         "historial conversacional y segmentación accionable — sin respuestas genéricas.", S_BODY))
@@ -486,7 +486,7 @@ def build_storytelling_diego():
         "más importante y está en un momento de alta tensión. Abre la app de Hey Banco.", S_BODY))
 
     e.append(sp(8))
-    e.append(subsection("Lo que Havi ya sabe (Motor 360°) — antes de que Diego escriba", C_TEAL))
+    e.append(subsection("Lo que Havi 360 ya sabe (Motor 360°) — antes de que Diego escriba", C_TEAL))
     e.append(radar_box([
         ("accion_llm",         "remediacion_operativa — fricción técnica activa"),
         ("Señal crítica",      "TC Hey al 82% de utilización — límite excedido 4.2× este mes"),
@@ -497,7 +497,7 @@ def build_storytelling_diego():
     ], C_TEAL))
 
     e.append(sp(10))
-    e.append(subsection("La conversación con Havi", C_PURPLE))
+    e.append(subsection("La conversación con Havi 360", C_PURPLE))
     e.append(sp(4))
     e.append(chat_box([
         ("user", "no me dejó pagar con mi tarjeta en el restaurante, qué pasó?"),
@@ -513,7 +513,7 @@ def build_storytelling_diego():
     ]))
 
     e.append(sp(10))
-    e.append(subsection("Sin Havi vs Con Havi", C_RED))
+    e.append(subsection("Sin Havi 360 vs Con Havi 360", C_RED))
     e.append(sp(4))
     e.append(contrast_box(
         "Diego cierra la app frustrado. Busca otra tarjeta en Google. "
@@ -556,7 +556,7 @@ def build_storytelling_valeria():
         "Abre la app del banco.", S_BODY))
 
     e.append(sp(8))
-    e.append(subsection("Lo que Havi ya sabe (Motor 360°)", C_TEAL))
+    e.append(subsection("Lo que Havi 360 ya sabe (Motor 360°)", C_TEAL))
     e.append(radar_box([
         ("accion_llm",         "cross_sell_contextual — buena salud financiera, baja fricción operativa"),
         ("Patrón crítico",     "Gap de liquidez recurrente días 1-7: 2 pagos fallidos el mes anterior"),
@@ -567,7 +567,7 @@ def build_storytelling_valeria():
     ], C_TEAL))
 
     e.append(sp(10))
-    e.append(subsection("La conversación con Havi", C_PURPLE))
+    e.append(subsection("La conversación con Havi 360", C_PURPLE))
     e.append(sp(4))
     e.append(chat_box([
         ("user", "no tengo fondos en mi cuenta de negocios para pagar a mi proveedor"),
@@ -586,7 +586,7 @@ def build_storytelling_valeria():
     ]))
 
     e.append(sp(10))
-    e.append(subsection("Sin Havi vs Con Havi", C_RED))
+    e.append(subsection("Sin Havi 360 vs Con Havi 360", C_RED))
     e.append(sp(4))
     e.append(contrast_box(
         "Valeria llama al banco: 20 minutos en espera, el agente no conoce su patrón "
@@ -629,7 +629,7 @@ def build_storytelling_martin():
         "Está solo, preocupado, y escribe al chatbot desde su teléfono.", S_BODY))
 
     e.append(sp(8))
-    e.append(subsection("Lo que Havi ya sabe (Motor 360°)", C_TEAL))
+    e.append(subsection("Lo que Havi 360 ya sabe (Motor 360°)", C_TEAL))
     e.append(radar_box([
         ("accion_llm",         "remediacion_operativa — fricción financiera severa y recurrente"),
         ("Señal crítica",      "Quincena = -$8,400 automáticos en 3 créditos. Le quedan $2,600"),
@@ -640,7 +640,7 @@ def build_storytelling_martin():
     ], C_TEAL))
 
     e.append(sp(10))
-    e.append(subsection("La conversación con Havi", C_PURPLE))
+    e.append(subsection("La conversación con Havi 360", C_PURPLE))
     e.append(sp(4))
     e.append(chat_box([
         ("user", "me quedé sin dinero otra vez y no sé por qué, hoy me pagaron"),
@@ -659,14 +659,14 @@ def build_storytelling_martin():
     ]))
 
     e.append(sp(10))
-    e.append(subsection("Sin Havi vs Con Havi", C_RED))
+    e.append(subsection("Sin Havi 360 vs Con Havi 360", C_RED))
     e.append(sp(4))
     e.append(contrast_box(
         "Martín llama al banco. El agente le habla de 'mora' y 'créditos vencidos'. "
         "Martín se siente juzgado y corta la llamada. "
         "El ciclo de saldo insuficiente continúa mes a mes sin solución.",
         "Martín recibe una explicación clara y cálida de qué pasó. "
-        "Havi lo ayuda a organizar sus $2,600 y le abre la puerta a la reestructura "
+        "Havi 360 lo ayuda a organizar sus $2,600 y le abre la puerta a la reestructura "
         "que puede liberarle $700 al mes. Por primera vez siente que el banco lo ayuda."
     ))
 
@@ -702,7 +702,7 @@ def build_storytelling_roberto():
         "con una frase que dispara todas las alertas del Motor 360°.", S_BODY))
 
     e.append(sp(8))
-    e.append(subsection("Lo que Havi ya sabe (Motor 360°) — ALERTA ROJA", C_RED))
+    e.append(subsection("Lo que Havi 360 ya sabe (Motor 360°) — ALERTA ROJA", C_RED))
     e.append(radar_box([
         ("accion_llm",         "retencion_prioritaria — MÁXIMA PRIORIDAD"),
         ("Score fricción NLP", "1.0 — el MÁXIMO posible en todo el dataset"),
@@ -713,7 +713,7 @@ def build_storytelling_roberto():
     ], C_RED))
 
     e.append(sp(10))
-    e.append(subsection("La conversación con Havi", C_PURPLE))
+    e.append(subsection("La conversación con Havi 360", C_PURPLE))
     e.append(sp(4))
     e.append(chat_box([
         ("user", "llevo meses con problemas con este banco y ya estoy pensando en cambiarme"),
@@ -728,13 +728,13 @@ def build_storytelling_roberto():
     ]))
 
     e.append(sp(10))
-    e.append(subsection("Sin Havi vs Con Havi", C_RED))
+    e.append(subsection("Sin Havi 360 vs Con Havi 360", C_RED))
     e.append(sp(4))
     e.append(contrast_box(
         "El chatbot genérico le ofrece una tarjeta nueva o le pide que llame al "
         "centro de atención. Roberto interpreta eso como que nadie lo entiende. "
         "Cancela esa semana y migra sus $754k anuales a otro banco.",
-        "Havi escucha, valida su frustración y activa al asesor premium en minutos. "
+        "Havi 360 escucha, valida su frustración y activa al asesor premium en minutos. "
         "Roberto siente que el banco lo toma en serio. "
         "La relación se puede salvar — y el banco retiene $754,000 en volumen anual."
     ))
@@ -773,7 +773,7 @@ def build_storytelling_alejandro():
         "Hoy escribe una pregunta aparentemente rutinaria.", S_BODY))
 
     e.append(sp(8))
-    e.append(subsection("Lo que Havi ya sabe (Motor 360°) — DESGASTE SILENCIOSO DETECTADO", C_RED))
+    e.append(subsection("Lo que Havi 360 ya sabe (Motor 360°) — DESGASTE SILENCIOSO DETECTADO", C_RED))
     e.append(radar_box([
         ("accion_llm",          "retencion_prioritaria — desgaste silencioso, sin señal verbal explícita"),
         ("Volumen en riesgo",   "$1,480,000 anuales — el cliente de MAYOR valor del portfolio demo"),
@@ -784,7 +784,7 @@ def build_storytelling_alejandro():
     ], C_RED))
 
     e.append(sp(10))
-    e.append(subsection("La conversación con Havi", C_PURPLE))
+    e.append(subsection("La conversación con Havi 360", C_PURPLE))
     e.append(sp(4))
     e.append(chat_box([
         ("user", "quiero hablar con alguien sobre el manejo de mi cuenta de negocios"),
@@ -802,14 +802,14 @@ def build_storytelling_alejandro():
     ]))
 
     e.append(sp(10))
-    e.append(subsection("Sin Havi vs Con Havi", C_RED))
+    e.append(subsection("Sin Havi 360 vs Con Havi 360", C_RED))
     e.append(sp(4))
     e.append(contrast_box(
         "Alejandro habla con un agente genérico que no conoce sus operaciones fallidas. "
         "La conversación no lleva a ninguna solución concreta. "
         "Semanas después, migra su cuenta de negocios a otro banco. "
         "Hey Banco pierde $1.48M en volumen sin haber visto venir la salida.",
-        "Havi detecta el desgaste ANTES de que Alejandro lo verbalice. "
+        "Havi 360 detecta el desgaste ANTES de que Alejandro lo verbalice. "
         "Le da contexto inmediato, resuelve las operaciones fallidas, "
         "y abre la conversación de cuenta ejecutiva de forma natural. "
         "La relación se profundiza en lugar de deteriorarse."
@@ -904,7 +904,7 @@ def build_tech_stack():
     e.append(sp(20))
     e.append(hr(C_PURPLE))
     e.append(Paragraph(
-        "Havi  ·  Datathon Hey Banco 2026  ·  Motor de Personalización 360°  ·  "
+        "Havi 360  ·  Datathon Hey Banco 2026  ·  Motor de Personalización 360°  ·  "
         "Gemini 2.5 Flash + Google Cloud SQL",
         S("Footer", fontSize=9, textColor=C_GRAY, alignment=TA_CENTER)))
     return e
@@ -920,7 +920,7 @@ def main():
         str(output), pagesize=A4,
         leftMargin=2*cm, rightMargin=2*cm,
         topMargin=2*cm, bottomMargin=2*cm,
-        title="Havi — Asistente de Bienestar Financiero · Datathon 2026",
+        title="Havi 360 — Asistente de Bienestar Financiero · Datathon 2026",
         author="Equipo Hey Banco",
         subject="Motor de Personalización 360° · Storytelling por Usuario",
     )

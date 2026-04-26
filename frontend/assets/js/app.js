@@ -1,4 +1,4 @@
-// Havi — shadcn UI edition
+// Havi 360 — shadcn UI edition
 let SESSION_ID        = null;
 let CURRENT_USER      = null;
 let SUGGESTIONS_SHOWN = false;
@@ -198,7 +198,7 @@ function clearChat() {
     document.getElementById("chat-box").innerHTML =
         '<div class="message ai-message">' +
             '<div class="hey-avatar">Hey</div>' +
-            '<div class="bubble">¡Hola! Soy <strong>Havi</strong>, tu asistente de Hey Banco.<br><br>Para ayudarte, dime tu ID de usuario.</div>' +
+            '<div class="bubble">¡Hola! Soy <strong>Havi 360</strong>, tu asistente de Hey Banco.<br><br>Para ayudarte, dime tu ID de usuario.</div>' +
         '</div>';
 
     document.getElementById("tools-content").innerHTML = "";

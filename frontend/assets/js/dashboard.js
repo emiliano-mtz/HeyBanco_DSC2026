@@ -1,4 +1,4 @@
-// ── Havi Dashboard v1 ──────────────────────────────────────
+// ── Havi 360 Dashboard v1 ──────────────────────────────────────
 let SESSION_ID        = null;
 let CURRENT_UID       = null;
 let donutChart        = null;
@@ -101,7 +101,7 @@ function logout() {
     document.getElementById("chat-box").innerHTML =
         '<div class="message ai-message">' +
             '<div class="hey-avatar">Hey</div>' +
-            '<div class="bubble" id="initial-bubble">¡Hola! Soy <strong>Havi</strong>, tu asistente financiero.<br>Cargando tu perfil…</div>' +
+            '<div class="bubble" id="initial-bubble">¡Hola! Soy <strong>Havi 360</strong>, tu asistente financiero.<br>Cargando tu perfil…</div>' +
         '</div>';
     document.getElementById("dashboard").classList.add("hidden");
     document.getElementById("welcome-screen").classList.remove("hidden");

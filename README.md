@@ -1,4 +1,4 @@
-# 💰 Wellness Hub - Módulo de Finanzas
+# Havi 360 - Wellness Hub Financiero
 
 Este módulo (`finances`) es una parte integral de **Wellness Hub**, diseñado para llevar un control estricto, automatizado y visual de tus finanzas personales. 
 

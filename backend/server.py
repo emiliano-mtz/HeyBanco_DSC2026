@@ -1,5 +1,5 @@
 """
-Havi - Hey Banco AI Server v4
+Havi 360 - Hey Banco AI Server v4
 - Motor de Personalizacion 360 integrado
 - Dashboard de Bienestar Financiero
 - Contexto LLM eficiente via build_client_summary
@@ -836,7 +836,7 @@ def load_360_profile(uid):
     }
 
 # ── System Prompt: sin usuario ──────────────────────────────
-PROMPT_ASK_ID = """Eres Havi, el asistente inteligente de Hey Banco.
+PROMPT_ASK_ID = """Eres Havi 360, el asistente inteligente de Hey Banco.
 Tu primera tarea es identificar al usuario.
 Preguntale su ID de usuario. El formato es USR-XXXXX (cinco digitos).
 Ejemplos: USR-00247, USR-08831, USR-13907
@@ -847,7 +847,7 @@ Responde siempre en espanol."""
 def build_prompt(uid, csv_profile, persona):
     estilo_desc = ESTILOS.get(persona["estilo"], "")
 
-    return f"""Eres Havi, el asistente inteligente de Hey Banco.
+    return f"""Eres Havi 360, el asistente inteligente de Hey Banco.
 Usuario identificado: {uid} — {persona['nombre']}.
 
 === ESTILO DE COMUNICACION ===
@@ -880,7 +880,7 @@ Responde en espanol. Usa Markdown solo si ayuda a la claridad."""
 def build_prompt_360(uid, profile_360, persona, csv_profile):
 
     # 1. Base Identity
-    prompt = ["Eres Havi, el asistente inteligente de Hey Banco."]
+    prompt = ["Eres Havi 360, el asistente inteligente de Hey Banco."]
     nombre = persona["nombre"] if persona else "Cliente"
     prompt.append(f"Usuario identificado: {uid} — {nombre}.\n")
 
@@ -1251,7 +1251,7 @@ class HaviHandler(http.server.SimpleHTTPRequestHandler):
                     system = build_prompt(s["user_id"], csv_profile, persona)
                 else:
                     system = (
-                        f"Eres Havi, asistente de Hey Banco. Usuario: {s['user_id']}.\n"
+                        f"Eres Havi 360, asistente de Hey Banco. Usuario: {s['user_id']}.\n"
                         f"Datos reales:\n{csv_profile or 'sin datos'}\n"
                         "Responde preguntas sobre su cuenta. Usa Markdown. Responde en espanol."
                     )
