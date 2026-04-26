@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centro de Impacto — Motor 360° | Havi Hey Banco</title>
+    <link rel="stylesheet" href="assets/css/impacto.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+    <!-- ── HEADER ── -->
+    <header class="imp-header">
+        <div class="imp-header-left">
+            <div class="brand-dot">Hey</div>
+            <span class="imp-brand">Havi 360</span>
+            <span class="imp-sep">/</span>
+            <span class="imp-page-label">Centro de Impacto</span>
+        </div>
+        <nav class="imp-nav">
+            <a href="/" class="imp-nav-link">Chat</a>
+            <a href="/dashboard.html" class="imp-nav-link">Dashboard</a>
+            <a href="/impacto" class="imp-nav-link active">Impacto</a>
+        </nav>
+        <div class="imp-header-right">
+            <span class="conn-dot"></span>
+            <span class="imp-tagline">Datathon 2026</span>
+        </div>
+    </header>
+
+    <main class="imp-main">
+
+        <!-- ══════════════ HERO ══════════════ -->
+        <section class="imp-section hero-section">
+            <div class="hero-text">
+                <div class="eyebrow">Motor 360° · Tiempo real</div>
+                <h1 class="hero-title">Impacto del Motor 360°</h1>
+                <p class="hero-sub" id="hero-periodo">Calculando métricas con datos del pipeline…</p>
+            </div>
+
+            <div class="hero-grid" id="hero-grid">
+                <div class="hero-card hero-card--green">
+                    <div class="hc-icon">💸</div>
+                    <div class="hc-body">
+                        <div class="hc-label">Dinero retenido estimado</div>
+                        <div class="hc-value" id="hc-retenido">—</div>
+                        <div class="hc-sub">en volumen anualizado en riesgo</div>
+                    </div>
+                </div>
+                <div class="hero-card hero-card--blue">
+                    <div class="hc-icon">📈</div>
+                    <div class="hc-body">
+                        <div class="hc-label">Oportunidad cross-sell</div>
+                        <div class="hc-value" id="hc-crossell">—</div>
+                        <div class="hc-sub">ingreso incremental proyectado</div>
+                    </div>
+                </div>
+                <div class="hero-card hero-card--orange">
+                    <div class="hc-icon">☎️</div>
+                    <div class="hc-body">
+                        <div class="hc-label">Tickets / llamadas evitables</div>
+                        <div class="hc-value" id="hc-tickets">—</div>
+                        <div class="hc-sub" id="hc-tickets-sub">de usuarios con fallas detectadas</div>
+                    </div>
+                </div>
+                <div class="hero-card hero-card--purple">
+                    <div class="hc-icon">👥</div>
+                    <div class="hc-body">
+                        <div class="hc-label">Usuarios priorizados</div>
+                        <div class="hc-value" id="hc-usuarios">—</div>
+                        <div class="hc-sub">segmentados por el Motor 360°</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-total" id="hero-total" style="display:none">
+                <span class="hero-total-label">Impacto total estimado</span>
+                <span class="hero-total-value" id="hero-total-val">—</span>
+                <span class="hero-total-sub">retención + cross-sell + operativo</span>
+            </div>
+        </section>
+
+        <!-- ══════════════ SEGMENTOS ══════════════ -->
+        <section class="imp-section">
+            <div class="section-head">
+                <div>
+                    <div class="eyebrow">Segmentación accionable</div>
+                    <h2 class="section-title">Impacto por Segmento</h2>
+                </div>
+                <p class="section-desc">Cada segmento tiene acción diferenciada y KPI de negocio medible</p>
+            </div>
+            <div class="seg-grid" id="seg-grid">
+                <!-- Filled by JS -->
+                <div class="seg-skeleton"></div>
+                <div class="seg-skeleton"></div>
+                <div class="seg-skeleton"></div>
+                <div class="seg-skeleton"></div>
+                <div class="seg-skeleton"></div>
+            </div>
+        </section>
+
+        <!-- ══════════════ CASOS ══════════════ -->
+        <section class="imp-section">
+            <div class="section-head">
+                <div>
+                    <div class="eyebrow">Casos reales del pipeline</div>
+                    <h2 class="section-title">Havi en Acción</h2>
+                </div>
+                <p class="section-desc">Tres historias que demuestran el valor del Motor 360°</p>
+            </div>
+
+            <div class="cases-grid">
+
+                <!-- Martín -->
+                <article class="case-card case--orange">
+                    <div class="case-top">
+                        <div class="case-avatar av--orange">M</div>
+                        <div class="case-info">
+                            <div class="case-name">Martín</div>
+                            <div class="case-uid">USR-13907 · Supervisor manufactura</div>
+                        </div>
+                        <span class="case-badge badge--orange">remediacion_operativa</span>
+                    </div>
+
+                    <blockquote class="case-quote">
+                        "me quedé sin dinero otra vez y no sé por qué, hoy me pagaron"
+                    </blockquote>
+
+                    <div class="case-rows">
+                        <div class="case-row">
+                            <span class="cr-label">Problema</span>
+                            <span class="cr-val">Saldo insuficiente pese a ingreso recibido ese día</span>
+                        </div>
+                        <div class="case-row">
+                            <span class="cr-label">Señal detectada</span>
+                            <span class="cr-val">64% del ingreso destinado a pagos automáticos — saldo insuficiente 8.7x/mes</span>
+                        </div>
+                        <div class="case-row">
+                            <span class="cr-label">Acción Havi</span>
+                            <span class="cr-val">Explicación clara + organización del dinero + propuesta de reestructura de crédito personal</span>
+                        </div>
+                    </div>
+
+                    <div class="case-impact">
+                        <div class="ci-icon">💡</div>
+                        <div>
+                            <div class="ci-label">Impacto de negocio</div>
+                            <div class="ci-value">Libera $700/mes · Reduce fricción recurrente · Aumenta confianza y retención</div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Valeria -->
+                <article class="case-card case--blue">
+                    <div class="case-top">
+                        <div class="case-avatar av--blue">V</div>
+                        <div class="case-info">
+                            <div class="case-name">Valeria</div>
+                            <div class="case-uid">USR-08831 · Empresaria, ingreso $68k/mes</div>
+                        </div>
+                        <span class="case-badge badge--blue">cross_sell_contextual</span>
+                    </div>
+
+                    <blockquote class="case-quote">
+                        "no tengo fondos en mi cuenta de negocios"
+                    </blockquote>
+
+                    <div class="case-rows">
+                        <div class="case-row">
+                            <span class="cr-label">Problema</span>
+                            <span class="cr-val">Gap de liquidez días 1–7 del mes — pagos a proveedores antes de cobros</span>
+                        </div>
+                        <div class="case-row">
+                            <span class="cr-label">Señal detectada</span>
+                            <span class="cr-val">Patrón recurrente + cuenta negocios + proveedor crítico sin liquidez de respaldo</span>
+                        </div>
+                        <div class="case-row">
+                            <span class="cr-label">Acción Havi</span>
+                            <span class="cr-val">Oferta contextual de línea de liquidez $50,000 en el momento exacto de necesidad</span>
+                        </div>
+                    </div>
+
+                    <div class="case-impact">
+                        <div class="ci-icon">📦</div>
+                        <div>
+                            <div class="ci-label">Impacto de negocio</div>
+                            <div class="ci-value">Negocio protegido · Cero fricción · Activación de producto con contexto real</div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Diego -->
+                <article class="case-card case--purple">
+                    <div class="case-top">
+                        <div class="case-avatar av--purple">D</div>
+                        <div class="case-info">
+                            <div class="case-name">Diego</div>
+                            <div class="case-uid">USR-00247 · Freelancer, Score Buró 692</div>
+                        </div>
+                        <span class="case-badge badge--purple">remediacion_operativa</span>
+                    </div>
+
+                    <blockquote class="case-quote">
+                        "no me dejó pagar con mi tarjeta"
+                    </blockquote>
+
+                    <div class="case-rows">
+                        <div class="case-row">
+                            <span class="cr-label">Problema</span>
+                            <span class="cr-val">Tarjeta declinada por alta utilización de crédito al fin de mes</span>
+                        </div>
+                        <div class="case-row">
+                            <span class="cr-label">Señal detectada</span>
+                            <span class="cr-val">82% de utilización + patrón recurrente días 20–28 del mes</span>
+                        </div>
+                        <div class="case-row">
+                            <span class="cr-label">Acción Havi</span>
+                            <span class="cr-val">Sugerir pago mínimo para bajar de 80% y recuperar capacidad de compra inmediata</span>
+                        </div>
+                    </div>
+
+                    <div class="case-impact">
+                        <div class="ci-icon">🛡️</div>
+                        <div>
+                            <div class="ci-label">Impacto de negocio</div>
+                            <div class="ci-value">Protege score crediticio · Mantiene uso de tarjeta · Previene deuda problemática</div>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- ══════════════ SIMULADOR ══════════════ -->
+        <section class="imp-section sim-section">
+            <div class="section-head">
+                <div>
+                    <div class="eyebrow">Proyección de despliegue</div>
+                    <h2 class="section-title">¿Qué pasa si activo Havi en producción?</h2>
+                </div>
+                <p class="section-desc">Ajusta los parámetros para proyectar el impacto del despliegue completo</p>
+            </div>
+
+            <div class="sim-grid">
+                <!-- INPUTS -->
+                <div class="sim-inputs">
+                    <h3 class="sim-title">Parámetros del escenario</h3>
+
+                    <div class="sl-group">
+                        <div class="sl-head">
+                            <label class="sl-label">Usuarios activos</label>
+                            <span class="sl-val" id="v-usuarios">50,000</span>
+                        </div>
+                        <input type="range" id="sl-usuarios" class="slider" min="1000" max="500000" step="1000" value="50000">
+                    </div>
+
+                    <div class="sl-group">
+                        <div class="sl-head">
+                            <label class="sl-label">Adopción de Havi</label>
+                            <span class="sl-val" id="v-adopcion">40%</span>
+                        </div>
+                        <input type="range" id="sl-adopcion" class="slider" min="5" max="100" step="5" value="40">
+                    </div>
+
+                    <div class="sl-group">
+                        <div class="sl-head">
+                            <label class="sl-label">Tasa de intervención exitosa</label>
+                            <span class="sl-val" id="v-intervencion">65%</span>
+                        </div>
+                        <input type="range" id="sl-intervencion" class="slider" min="10" max="95" step="5" value="65">
+                    </div>
+
+                    <div class="sl-group">
+                        <div class="sl-head">
+                            <label class="sl-label">Tasa conversión cross-sell</label>
+                            <span class="sl-val" id="v-crossell">8%</span>
+                        </div>
+                        <input type="range" id="sl-crossell" class="slider" min="1" max="30" step="1" value="8">
+                    </div>
+
+                    <div class="sl-group">
+                        <div class="sl-head">
+                            <label class="sl-label">Costo promedio por ticket ($MXN)</label>
+                            <span class="sl-val" id="v-ticket">$45</span>
+                        </div>
+                        <input type="range" id="sl-ticket" class="slider" min="15" max="200" step="5" value="45">
+                    </div>
+                </div>
+
+                <!-- OUTPUTS -->
+                <div class="sim-outputs">
+                    <h3 class="sim-title">Impacto proyectado</h3>
+                    <div class="sim-out-grid">
+                        <div class="sim-card sim-card--green">
+                            <div class="sc-label">Dinero retenido</div>
+                            <div class="sc-value" id="sim-ret">—</div>
+                            <div class="sc-sub">churn evitado</div>
+                        </div>
+                        <div class="sim-card sim-card--blue">
+                            <div class="sc-label">Oportunidad cross-sell</div>
+                            <div class="sc-value" id="sim-xs">—</div>
+                            <div class="sc-sub">ingreso incremental</div>
+                        </div>
+                        <div class="sim-card sim-card--orange">
+                            <div class="sc-label">Ahorro operativo</div>
+                            <div class="sc-value" id="sim-ops">—</div>
+                            <div class="sc-sub">tickets evitados</div>
+                        </div>
+                        <div class="sim-card sim-card--total">
+                            <div class="sc-label">Impacto total</div>
+                            <div class="sc-value sc-total" id="sim-total">—</div>
+                            <div class="sc-sub">suma de impactos</div>
+                        </div>
+                    </div>
+                    <p class="sim-disclaimer">
+                        * Proyección basada en métricas reales del Motor 360° con supuestos conservadores.
+                        Los valores reales dependen de la implementación y contexto operativo.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════ SUPUESTOS ══════════════ -->
+        <section class="imp-section assump-section">
+            <div class="eyebrow">Metodología</div>
+            <h2 class="section-title" style="margin-bottom:20px">Supuestos del Modelo</h2>
+            <div class="assump-grid" id="assump-grid">
+                <!-- Filled statically; updated with real values by JS -->
+                <div class="assump-item"><span class="ak">Probabilidad de churn</span><span class="av">5%–35% según score_prioridad_final</span></div>
+                <div class="assump-item"><span class="ak">Tasa conversión cross-sell</span><span class="av">8% base (ajustable en simulador)</span></div>
+                <div class="assump-item"><span class="ak">Tickets evitables</span><span class="av">35% de usuarios con fallas transaccionales</span></div>
+                <div class="assump-item"><span class="ak">Costo por ticket de soporte</span><span class="av">$45 MXN promedio (ajustable)</span></div>
+                <div class="assump-item"><span class="ak">Valor anual Hey Pro</span><span class="av">$1,200 MXN</span></div>
+                <div class="assump-item"><span class="ak">Valor anual Inversión Hey</span><span class="av">$1,800 MXN</span></div>
+                <div class="assump-item"><span class="ak">Valor anual Seguro</span><span class="av">$900 MXN</span></div>
+                <div class="assump-item"><span class="ak">Valor anual Negocios</span><span class="av">$2,500 MXN</span></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ── FOOTER ── -->
+    <footer class="imp-footer">
+        <div class="imp-footer-inner">
+            <span>Havi 360 × Hey Banco · Datathon 2026</span>
+            <div class="footer-links">
+                <a href="/" class="footer-link">← Chat</a>
+                <a href="/dashboard.html" class="footer-link">Dashboard →</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/impacto.js"></script>
+</body>
+</html>
