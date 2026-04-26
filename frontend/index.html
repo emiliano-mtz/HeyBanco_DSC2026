@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Havi — Hey Banco</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-shell">
+
+        <!-- ── Left Sidebar ── -->
+        <aside class="sidebar">
+            <div class="sidebar-top">
+                <div class="brand">
+                    <div class="brand-logo">Hey</div>
+                    <div class="brand-info">
+                        <span class="brand-name">Hey Banco</span>
+                        <span class="brand-sub">Asistente financiero</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-body">
+                <button class="new-conv-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    Nueva conversación
+                </button>
+
+                <div class="nav-section">
+                    <span class="nav-label">Navegación</span>
+                    <nav class="sidebar-nav">
+                        <a class="nav-item active" href="#">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                            Chat
+                        </a>
+                        <a class="nav-item" href="dashboard.html">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                            Productos
+                        </a>
+                        <a class="nav-item" href="#">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                            Transacciones
+                        </a>
+                    </nav>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-label">Conversaciones</span>
+                    <div class="conv-item active">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        Nueva conversación
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <button class="archived-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
+                    Archivadas
+                    <span class="archived-count">0</span>
+                    <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+                </button>
+            </div>
+        </aside>
+
+        <!-- ── Main Chat ── -->
+        <main class="chat-main">
+            <header class="chat-header">
+                <h1 class="chat-title">Chat con tu asistente</h1>
+                <div class="header-badges">
+                    <span id="user-badge" class="user-badge" style="display:none"></span>
+                    <span id="priority-badge" class="priority-badge" style="display:none"></span>
+                    <span id="action-badge" class="action-badge" style="display:none"></span>
+                </div>
+                <div class="header-actions">
+                    <span id="conn-dot" class="conn-dot connected" title="Conectado"></span>
+                    <button class="icon-btn" id="clear-btn" title="Limpiar chat">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+                    </button>
+                    <button class="icon-btn" title="Configuración">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+                    </button>
+                </div>
+            </header>
+
+            <div class="chat-box" id="chat-box">
+                <div class="message ai-message">
+                    <div class="hey-avatar">Hey</div>
+                    <div class="bubble">
+                        ¡Hola! Soy <strong>Havi</strong>, tu asistente de Hey Banco.<br><br>
+                        Para ayudarte, dime tu ID de usuario.
+                    </div>
+                </div>
+            </div>
+
+            <footer class="chat-footer">
+                <div class="input-wrap">
+                    <input id="user-input" type="text"
+                           placeholder="Escribe tu ID o tu pregunta..."
+                           autocomplete="off" />
+                    <button id="send-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="22" y1="2" x2="11" y2="13"/>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                        </svg>
+                    </button>
+                </div>
+            </footer>
+        </main>
+
+        <!-- ── Right Tools Panel ── -->
+        <aside class="tools-panel">
+            <header class="tools-header">
+                <div class="tools-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    Razonamiento y herramientas
+                </div>
+                <button class="icon-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                </button>
+            </header>
+            <div class="tools-content" id="tools-content"></div>
+        </aside>
+
+    </div>
+    <script src="assets/js/app.js"></script>
+</body>
+</html>

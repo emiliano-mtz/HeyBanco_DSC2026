@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Havi — Bienestar Financiero | Hey Banco</title>
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <!-- ── PANTALLA DE BIENVENIDA ── -->
+    <div id="welcome-screen" class="welcome-screen">
+        <div class="welcome-card">
+            <div class="welcome-logo">
+                <div class="brand-logo">Hey</div>
+            </div>
+            <h1>Havi</h1>
+            <p class="welcome-sub">Tu asistente de bienestar financiero</p>
+            <div class="welcome-input-wrap">
+                <input id="welcome-input" type="text" placeholder="Ingresa tu ID (ej. USR-03713)" autocomplete="off" />
+                <button id="welcome-btn">Entrar →</button>
+            </div>
+            <div class="welcome-hints">
+                <span class="hint-chip" onclick="setDemo('USR-00247')">🚀 Diego</span>
+                <span class="hint-chip" onclick="setDemo('USR-08831')">💼 Valeria</span>
+                <span class="hint-chip" onclick="setDemo('USR-13907')">🤝 Martín</span>
+                <span class="hint-chip" onclick="setDemo('USR-03713')">⚠️ Roberto</span>
+                <span class="hint-chip" onclick="setDemo('USR-07553')">🔴 Alejandro</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── DASHBOARD PRINCIPAL ── -->
+    <div id="dashboard" class="dashboard hidden">
+        <!-- Header -->
+        <header class="dash-header">
+            <div class="dash-header-left">
+                <span class="dash-logo">
+                    <div class="dash-logo-icon">Hey</div>
+                    Havi
+                </span>
+                <span id="dash-uid" class="dash-uid"></span>
+                <span id="dash-priority" class="dash-badge hidden"></span>
+                <span id="dash-action" class="dash-badge action-badge hidden"></span>
+            </div>
+            <div class="dash-header-right">
+                <span id="dash-conn" class="conn-dot" title="Conectado"></span>
+                <button class="logout-btn" onclick="logout()">← Cambiar usuario</button>
+            </div>
+        </header>
+
+        <!-- Body: Panel + Chat -->
+        <div class="dash-body">
+
+            <!-- ── PANEL IZQUIERDO (dashboard) ── -->
+            <aside class="dash-panel">
+
+                <!-- Perfil -->
+                <section class="panel-section">
+                    <h2 class="section-title">👤 Perfil del Cliente</h2>
+                    <div class="profile-cards">
+                        <div class="profile-card">
+                            <div class="pc-label">Ingreso mensual</div>
+                            <div class="pc-value" id="d-ingreso">—</div>
+                        </div>
+                        <div class="profile-card">
+                            <div class="pc-label">Score Buró</div>
+                            <div class="pc-value" id="d-score">—</div>
+                        </div>
+                        <div class="profile-card">
+                            <div class="pc-label">Satisfacción</div>
+                            <div class="pc-value" id="d-satisfaccion">—</div>
+                        </div>
+                        <div class="profile-card">
+                            <div class="pc-label">Hey Pro</div>
+                            <div class="pc-value" id="d-heypro">—</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Productos -->
+                <section class="panel-section">
+                    <h2 class="section-title">💳 Mis Productos</h2>
+                    <div id="d-products" class="products-list"></div>
+                </section>
+
+                <!-- Gráfica de gastos -->
+                <section class="panel-section">
+                    <h2 class="section-title">📊 Gastos por Categoría</h2>
+                    <div class="chart-wrap">
+                        <canvas id="donut-chart"></canvas>
+                    </div>
+                </section>
+
+                <!-- Últimas transacciones -->
+                <section class="panel-section">
+                    <h2 class="section-title">📋 Últimas Transacciones</h2>
+                    <div id="d-txns" class="txns-list"></div>
+                </section>
+
+            </aside>
+
+            <!-- ── PANEL DERECHO (chat) ── -->
+            <main class="chat-panel">
+                <div class="chat-header-mini">
+                    <span>Havi — Asistente IA</span>
+                    <span id="chat-action-label" class="chat-action-label"></span>
+                </div>
+                <div class="chat-box" id="chat-box">
+                    <div class="message ai-message">
+                        <div class="hey-avatar">Hey</div>
+                        <div class="bubble" id="initial-bubble">
+                            ¡Hola! Soy <strong>Havi</strong>, tu asistente financiero.<br>
+                            Cargando tu perfil…
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-footer">
+                    <input id="user-input" type="text" placeholder="Escríbeme algo…" autocomplete="off" />
+                    <button id="send-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="22" y1="2" x2="11" y2="13"/>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                        </svg>
+                    </button>
+                </div>
+            </main>
+
+        </div>
+    </div>
+
+    <script src="assets/js/dashboard.js"></script>
+</body>
+</html>

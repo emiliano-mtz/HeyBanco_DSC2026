@@ -1,0 +1,40 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# Local/editor state
+.claude/
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Runtime output
+*.log
+*.err
+*.tmp
+
+# Data and generated artifacts
+data/raw/
+docs/*.pdf
+handoff_pipeline_360/pipeline_artifacts/
+handoff_pipeline_360/supporting_outputs/
+handoff_pipeline_360/reports/*.pdf
+handoff_pipeline_360/visuals/
+*.ipynb_checkpoints/

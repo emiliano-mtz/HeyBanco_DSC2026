@@ -1,0 +1,254 @@
+[
+  {
+    "group": "notebooks",
+    "file": "notebooks/04_motor_personalizacion_360.executed.ipynb",
+    "source": "04_motor_personalizacion_360.executed.ipynb",
+    "size_bytes": 3502818
+  },
+  {
+    "group": "notebooks",
+    "file": "notebooks/04_motor_personalizacion_360.ipynb",
+    "source": "04_motor_personalizacion_360.ipynb",
+    "size_bytes": 72292
+  },
+  {
+    "group": "notebooks",
+    "file": "notebooks/04_radar_cliente_360_llm_accionable.ipynb",
+    "source": "04_radar_cliente_360_llm_accionable.ipynb",
+    "size_bytes": 37247
+  },
+  {
+    "group": "notebooks",
+    "file": "notebooks/03_exploracion_profunda_segmentos_nlp_negocio.ipynb",
+    "source": "03_exploracion_profunda_segmentos_nlp_negocio.ipynb",
+    "size_bytes": 32969
+  },
+  {
+    "group": "notebooks",
+    "file": "notebooks/02_segmentacion_accionable_finanzas_conversaciones.ipynb",
+    "source": "02_segmentacion_accionable_finanzas_conversaciones.ipynb",
+    "size_bytes": 76942
+  },
+  {
+    "group": "scripts",
+    "file": "scripts/create_radar_cliente_360_notebook.py",
+    "source": "scripts/create_radar_cliente_360_notebook.py",
+    "size_bytes": 29761
+  },
+  {
+    "group": "scripts",
+    "file": "scripts/create_reporte_04_y_handoff.py",
+    "source": "scripts/create_reporte_04_y_handoff.py",
+    "size_bytes": 24848
+  },
+  {
+    "group": "scripts",
+    "file": "scripts/create_reporte_03_tipos_usuarios_pdf.py",
+    "source": "scripts/create_reporte_03_tipos_usuarios_pdf.py",
+    "size_bytes": 19667
+  },
+  {
+    "group": "scripts",
+    "file": "scripts/create_reporte_02_pdf.py",
+    "source": "scripts/create_reporte_02_pdf.py",
+    "size_bytes": 23850
+  },
+  {
+    "group": "pipeline_artifacts",
+    "file": "pipeline_artifacts/segmentacion_360_completa.csv",
+    "source": "outputs/segmentacion_360_completa.csv",
+    "size_bytes": 2543371
+  },
+  {
+    "group": "pipeline_artifacts",
+    "file": "pipeline_artifacts/radar_cliente_360_priorizado.csv",
+    "source": "outputs/radar_cliente_360/radar_cliente_360_priorizado.csv",
+    "size_bytes": 22726483
+  },
+  {
+    "group": "pipeline_artifacts",
+    "file": "pipeline_artifacts/context_packs_llm_top500.jsonl",
+    "source": "outputs/radar_cliente_360/context_packs_llm_top500.jsonl",
+    "size_bytes": 694729
+  },
+  {
+    "group": "pipeline_artifacts",
+    "file": "pipeline_artifacts/prompt_examples_llm.md",
+    "source": "outputs/radar_cliente_360/prompt_examples_llm.md",
+    "size_bytes": 12133
+  },
+  {
+    "group": "pipeline_artifacts",
+    "file": "pipeline_artifacts/respuestas_simuladas_llm.jsonl",
+    "source": "outputs/radar_cliente_360/respuestas_simuladas_llm.jsonl",
+    "size_bytes": 5871
+  },
+  {
+    "group": "pipeline_artifacts",
+    "file": "pipeline_artifacts/politica_acciones_llm.csv",
+    "source": "outputs/radar_cliente_360/politica_acciones_llm.csv",
+    "size_bytes": 1437
+  },
+  {
+    "group": "pipeline_artifacts",
+    "file": "pipeline_artifacts/mapeo_topicos_refinados.csv",
+    "source": "outputs/radar_cliente_360/mapeo_topicos_refinados.csv",
+    "size_bytes": 873
+  },
+  {
+    "group": "pipeline_artifacts",
+    "file": "pipeline_artifacts/experimentos_recomendados.csv",
+    "source": "outputs/radar_cliente_360/experimentos_recomendados.csv",
+    "size_bytes": 1092
+  },
+  {
+    "group": "pipeline_artifacts",
+    "file": "pipeline_artifacts/cola_retencion_prioritaria.csv",
+    "source": "outputs/radar_cliente_360/cola_retencion_prioritaria.csv",
+    "size_bytes": 1480440
+  },
+  {
+    "group": "pipeline_artifacts",
+    "file": "pipeline_artifacts/cola_remediacion_operativa.csv",
+    "source": "outputs/radar_cliente_360/cola_remediacion_operativa.csv",
+    "size_bytes": 2040447
+  },
+  {
+    "group": "pipeline_artifacts",
+    "file": "pipeline_artifacts/cola_soporte_asistido.csv",
+    "source": "outputs/radar_cliente_360/cola_soporte_asistido.csv",
+    "size_bytes": 514878
+  },
+  {
+    "group": "pipeline_artifacts",
+    "file": "pipeline_artifacts/cola_cross_sell_contextual.csv",
+    "source": "outputs/radar_cliente_360/cola_cross_sell_contextual.csv",
+    "size_bytes": 179700
+  },
+  {
+    "group": "pipeline_artifacts",
+    "file": "pipeline_artifacts/cola_monitoreo.csv",
+    "source": "outputs/radar_cliente_360/cola_monitoreo.csv",
+    "size_bytes": 2317584
+  },
+  {
+    "group": "supporting_outputs",
+    "file": "supporting_outputs/dataset_maestro_segmentado.csv",
+    "source": "outputs/dataset_maestro_segmentado.csv",
+    "size_bytes": 13863498
+  },
+  {
+    "group": "supporting_outputs",
+    "file": "supporting_outputs/microsegmentos_accionables.csv",
+    "source": "outputs/microsegmentos_accionables.csv",
+    "size_bytes": 2105
+  },
+  {
+    "group": "supporting_outputs",
+    "file": "supporting_outputs/topicos_nlp_no_supervisado.csv",
+    "source": "outputs/topicos_nlp_no_supervisado.csv",
+    "size_bytes": 1356
+  },
+  {
+    "group": "supporting_outputs",
+    "file": "supporting_outputs/clusters_texto_no_supervisado.csv",
+    "source": "outputs/clusters_texto_no_supervisado.csv",
+    "size_bytes": 1625
+  },
+  {
+    "group": "supporting_outputs",
+    "file": "supporting_outputs/matriz_segmentos_accionables.csv",
+    "source": "outputs/matriz_segmentos_accionables.csv",
+    "size_bytes": 1641
+  },
+  {
+    "group": "supporting_outputs",
+    "file": "supporting_outputs/persona_cards_segmentos.csv",
+    "source": "outputs/exploracion_profunda/persona_cards_segmentos.csv",
+    "size_bytes": 1248
+  },
+  {
+    "group": "supporting_outputs",
+    "file": "supporting_outputs/ranking_oportunidades_negocio.csv",
+    "source": "outputs/exploracion_profunda/ranking_oportunidades_negocio.csv",
+    "size_bytes": 20498
+  },
+  {
+    "group": "supporting_outputs",
+    "file": "supporting_outputs/usuarios_arquetipo_storytelling.csv",
+    "source": "outputs/exploracion_profunda/usuarios_arquetipo_storytelling.csv",
+    "size_bytes": 25259
+  },
+  {
+    "group": "supporting_outputs",
+    "file": "supporting_outputs/valor_y_friccion_por_topico.csv",
+    "source": "outputs/exploracion_profunda/valor_y_friccion_por_topico.csv",
+    "size_bytes": 812
+  },
+  {
+    "group": "visuals",
+    "file": "visuals/dashboard_360.png",
+    "source": "outputs/dashboard_360.png",
+    "size_bytes": 691863
+  },
+  {
+    "group": "visuals",
+    "file": "visuals/matriz_360.png",
+    "source": "outputs/matriz_360.png",
+    "size_bytes": 151087
+  },
+  {
+    "group": "visuals",
+    "file": "visuals/nlp_clusters.png",
+    "source": "outputs/nlp_clusters.png",
+    "size_bytes": 452053
+  },
+  {
+    "group": "visuals",
+    "file": "visuals/nlp_seleccion_k.png",
+    "source": "outputs/nlp_seleccion_k.png",
+    "size_bytes": 80301
+  },
+  {
+    "group": "visuals",
+    "file": "visuals/clustering_heatmap.png",
+    "source": "outputs/clustering_heatmap.png",
+    "size_bytes": 179707
+  },
+  {
+    "group": "visuals",
+    "file": "visuals/clustering_pca2d.png",
+    "source": "outputs/clustering_pca2d.png",
+    "size_bytes": 752033
+  },
+  {
+    "group": "visuals",
+    "file": "visuals/clustering_seleccion_k.png",
+    "source": "outputs/clustering_seleccion_k.png",
+    "size_bytes": 133658
+  },
+  {
+    "group": "reports",
+    "file": "reports/reporte_04_motor_personalizacion_360.pdf",
+    "source": "outputs/reporte_04_motor_personalizacion_360.pdf",
+    "size_bytes": 966159
+  },
+  {
+    "group": "reports",
+    "file": "reports/reporte_03_tipos_de_usuarios.pdf",
+    "source": "outputs/reporte_03_tipos_de_usuarios.pdf",
+    "size_bytes": 21264
+  },
+  {
+    "group": "reports",
+    "file": "reports/reporte_02_segmentacion_accionable.pdf",
+    "source": "outputs/reporte_02_segmentacion_accionable.pdf",
+    "size_bytes": 20612
+  },
+  {
+    "group": "config",
+    "file": "config/requirements.txt",
+    "source": "requirements.txt",
+    "size_bytes": 127
+  }
+]

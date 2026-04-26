@@ -1,0 +1,224 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Wellness Hub{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}Tu centro personal de bienestar.{% endblock %}">
+  <link rel="stylesheet" href="{% static 'css/wellness.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+{% block body %}
+<div class="hub-layout">
+
+  <!-- ── Sidebar ── -->
+  <aside class="sidebar" id="sidebar">
+
+    <div class="sidebar-logo">
+      <div class="logo-icon">🌿</div>
+      <h1>Wellness Hub</h1>
+      <p>Centro de control personal</p>
+    </div>
+
+    <nav class="sidebar-nav">
+
+      <span class="nav-section-label">Principal</span>
+      <a href="{% url 'wellness:dashboard' %}" class="nav-item {% block nav_dashboard %}{% endblock %}">
+        <span class="nav-icon">🏠</span> Dashboard
+      </a>
+      <a href="{% url 'wellness:objectives' %}" class="nav-item {% block nav_objectives %}{% endblock %}">
+        <span class="nav-icon">🎯</span> Mis Objetivos
+        <span class="nav-badge" id="badge-objectives" style="display:none;margin-left:auto;background:rgba(248,113,113,0.2);color:#f87171;border-radius:10px;padding:1px 7px;font-size:0.65rem;font-weight:700;"></span>
+      </a>
+
+      <span class="nav-section-label">Módulos</span>
+      <a href="{% url 'academia:subjects' %}" class="nav-item {% block nav_academia %}{% endblock %}">
+        <span class="nav-icon">🎓</span> Academia
+        <span class="nav-badge" id="badge-academia" style="display:none;margin-left:auto;background:rgba(251,191,36,0.2);color:#fbbf24;border-radius:10px;padding:1px 7px;font-size:0.65rem;font-weight:700;"></span>
+      </a>
+      <a href="{% url 'finances:dashboard' %}" class="nav-item {% block nav_finances %}{% endblock %}">
+        <span class="nav-icon">💰</span> Finanzas
+      </a>
+      <a href="{% url 'uniem:dashboard' %}" class="nav-item {% block nav_uniem %}{% endblock %}">
+        <span class="nav-icon">🏛️</span> UNIEM
+        <span class="nav-badge" id="badge-uniem" style="display:none;margin-left:auto;background:rgba(79,142,247,0.2);color:#4f8ef7;border-radius:10px;padding:1px 7px;font-size:0.65rem;font-weight:700;"></span>
+      </a>
+      <a href="{% url 'uniem:kanban' %}" class="nav-item {% block nav_kanban %}{% endblock %}">
+        <span class="nav-icon">📋</span> Kanban
+      </a>
+      <a href="{% url 'calendar_hub:calendar' %}" class="nav-item {% block nav_calendar %}{% endblock %}">
+        <span class="nav-icon">📅</span> Calendario
+      </a>
+
+      <span class="nav-section-label">Herramientas</span>
+      <a href="{% url 'academia:upcoming' %}" class="nav-item {% block nav_upcoming %}{% endblock %}">
+        <span class="nav-icon">📆</span> Próximas Entregas
+      </a>
+      <a href="{% url 'finances:transactions' %}" class="nav-item {% block nav_transactions %}{% endblock %}">
+        <span class="nav-icon">📊</span> Transacciones
+      </a>
+
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-pill">
+        <div class="user-avatar">{{ request.user.username|first|upper }}</div>
+        <div style="flex:1">
+          <div class="text-sm fw-600">{{ request.user.get_full_name|default:request.user.username }}</div>
+          <div class="text-xs text-muted">{{ request.user.email }}</div>
+        </div>
+        <a href="{% url 'wellness:logout' %}" title="Cerrar sesión" style="color:var(--text-muted);font-size:1rem;">⏏</a>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- ── Main Content ── -->
+  <main class="hub-main" id="hub-main">
+
+    <!-- Django Messages -->
+    {% if messages %}
+    <ul class="messages" style="list-style:none;">
+      {% for msg in messages %}
+        <li class="message {{ msg.tags }}">{{ msg }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+
+  </main>
+</div>
+
+<!-- ── Toast Notification Container ── -->
+<div id="toast-container" style="
+  position:fixed; bottom:1.5rem; right:1.5rem;
+  z-index:9999; display:flex; flex-direction:column;
+  gap:0.5rem; max-width:340px; pointer-events:none;
+"></div>
+
+{% endblock %}
+
+{% block extra_scripts %}{% endblock %}
+
+<!-- ── Real-time Activity Polling ── -->
+<script>
+const POLL_INTERVAL = 30000; // 30 seconds
+let lastNotificationKeys = new Set();
+
+function showToast(title, body, color, url) {
+  const container = document.getElementById('toast-container');
+  const toast = document.createElement('div');
+  toast.style.cssText = `
+    background: var(--bg-secondary);
+    border: 1px solid ${color}44;
+    border-left: 3px solid ${color};
+    border-radius: 10px;
+    padding: 0.875rem 1rem;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+    pointer-events: all;
+    cursor: ${url ? 'pointer' : 'default'};
+    animation: slideInToast 0.3s ease;
+    transition: opacity 0.3s;
+  `;
+  toast.innerHTML = `
+    <div style="font-size:0.85rem;font-weight:600;color:#f1f5f9;margin-bottom:2px;">${title}</div>
+    <div style="font-size:0.78rem;color:#94a3b8;">${body}</div>
+  `;
+  if (url) toast.onclick = () => window.location.href = url;
+  container.appendChild(toast);
+
+  // Auto-remove after 6 seconds
+  setTimeout(() => {
+    toast.style.opacity = '0';
+    setTimeout(() => toast.remove(), 300);
+  }, 6000);
+}
+
+function updateBadge(id, count) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  if (count > 0) {
+    el.textContent = count;
+    el.style.display = 'inline-block';
+  } else {
+    el.style.display = 'none';
+  }
+}
+
+async function pollActivity() {
+  try {
+    const resp = await fetch('/wellness/api/activity/', {
+      headers: { 'X-Requested-With': 'XMLHttpRequest' }
+    });
+    if (!resp.ok) return;
+    const data = await resp.json();
+
+    // Update sidebar badges
+    if (data.stats) {
+      updateBadge('badge-objectives', data.stats.pending_objectives);
+      updateBadge('badge-uniem',     data.stats.active_uniem_tasks);
+      updateBadge('badge-academia',  data.stats.urgent_assignments);
+    }
+
+    // Show toast for NEW notifications only
+    if (data.notifications) {
+      for (const n of data.notifications) {
+        const key = `${n.type}-${n.title}-${n.time}`;
+        if (!lastNotificationKeys.has(key)) {
+          lastNotificationKeys.add(key);
+          // Only show toasts for task updates (not initial load spam)
+          if (n.type === 'task_update') {
+            showToast(n.title, n.body, n.color, n.url);
+          } else if (n.type === 'urgent_assignment') {
+            showToast(n.title, n.body, '#fbbf24', n.url);
+          }
+        }
+      }
+      // Keep set from growing unbounded
+      if (lastNotificationKeys.size > 100) lastNotificationKeys.clear();
+    }
+
+  } catch (e) {
+    // Silently fail — server might be restarting
+  }
+}
+
+// Load immediately on page load (no toasts — just set baseline)
+(async () => {
+  try {
+    const resp = await fetch('/wellness/api/activity/');
+    if (!resp.ok) return;
+    const data = await resp.json();
+    if (data.stats) {
+      updateBadge('badge-objectives', data.stats.pending_objectives);
+      updateBadge('badge-uniem',     data.stats.active_uniem_tasks);
+      updateBadge('badge-academia',  data.stats.urgent_assignments);
+    }
+    // Seed the seen keys so we don't toast existing notifications
+    if (data.notifications) {
+      for (const n of data.notifications) {
+        lastNotificationKeys.add(`${n.type}-${n.title}-${n.time}`);
+      }
+    }
+  } catch(e) {}
+})();
+
+// Poll every 30s
+setInterval(pollActivity, POLL_INTERVAL);
+
+// CSS for toast animation
+const style = document.createElement('style');
+style.textContent = `
+@keyframes slideInToast {
+  from { opacity: 0; transform: translateX(20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}`;
+document.head.appendChild(style);
+</script>
+
+</body>
+</html>

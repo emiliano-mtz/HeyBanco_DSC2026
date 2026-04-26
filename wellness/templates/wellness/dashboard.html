@@ -1,0 +1,370 @@
+{% extends 'wellness/base.html' %}
+{% load static %}
+
+{% block title %}Dashboard — Wellness Hub{% endblock %}
+{% block nav_dashboard %}active{% endblock %}
+
+{% block content %}
+<!-- Topbar -->
+<div class="card animate-in mb-2" style="padding: 1.5rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+  <div>
+    <div style="font-family:'Space Grotesk',sans-serif;font-size:1.5rem;font-weight:700;letter-spacing:-0.03em;">
+      Buenos días, {{ request.user.get_full_name|default:request.user.username }} 👋
+    </div>
+    <div class="text-muted" style="margin-top:0.25rem;">{{ today|date:"l, j \d\e F \d\e Y" }}</div>
+  </div>
+  <div class="d-flex gap-1 align-center">
+    <button class="btn btn-primary btn-sm" onclick="getWellnessAiInsights()" style="background: linear-gradient(135deg, #a78bfa, #4f8ef7); border:none; padding: 0.6rem 1rem; border-radius:1rem;">✨ Análisis del Día</button>
+    <a href="{% url 'wellness:objectives' %}" class="btn btn-secondary btn-sm" style="border-radius:1rem; padding: 0.6rem 1rem;">🎯 Objetivos</a>
+    <a href="{% url 'finances:dashboard' %}" class="btn btn-secondary btn-sm" style="border-radius:1rem; padding: 0.6rem 1rem;">💰 Finanzas</a>
+  </div>
+</div>
+
+<!-- ── Stats Row ── -->
+<div class="stats-grid animate-in" style="margin-bottom:1.5rem;">
+  <div class="stat-card" style="background:var(--bg-surface);">
+    <div class="stat-icon green">🎯</div>
+    <div>
+      <div class="stat-value green">{{ pending_objectives|length }}</div>
+      <div class="stat-label">Objetivos activos</div>
+    </div>
+  </div>
+  <div class="stat-card" style="background:var(--bg-surface);">
+    <div class="stat-icon blue">📚</div>
+    <div>
+      <div class="stat-value blue">{{ upcoming_assignments|length }}</div>
+      <div class="stat-label">Entregas próximas</div>
+    </div>
+  </div>
+  <div class="stat-card" style="background:var(--bg-surface);">
+    <div class="stat-icon amber">💰</div>
+    <div>
+      <div class="stat-value amber">${{ week_expenses|floatformat:"0g" }}</div>
+      <div class="stat-label">Gastos semana</div>
+    </div>
+  </div>
+  <div class="stat-card" style="background:var(--bg-surface);">
+    <div class="stat-icon purple">🏛️</div>
+    <div>
+      <div class="stat-value purple">{{ uniem_tasks|length }}</div>
+      <div class="stat-label">Tareas UNIEM</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Main Grid (2fr 1fr) ── -->
+<div style="display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; flex-wrap: wrap;">
+  
+  <!-- Columna Izquierda (Finanzas y Gráficos) -->
+  <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+    
+    <!-- Gráfica gastos por categoría -->
+    <div class="card animate-in" style="padding:1.5rem;">
+      <div class="card-title" style="font-size: 0.95rem; color: var(--text-primary); text-transform:uppercase; font-weight:700; margin-bottom: 1rem; letter-spacing:0.05em;">📊 Gastos del Mes por Categoría</div>
+      {% if chart_data != '[]' %}
+      <div class="chart-container" style="background:var(--bg-primary); padding:1rem; border-radius:var(--radius-md); border:1px solid var(--border);">
+        <canvas id="donutChart"></canvas>
+      </div>
+      {% else %}
+      <div class="empty-state" style="padding:1rem;">
+        <p>Sin transacciones este mes. <a href="{% url 'finances:dashboard' %}" style="color:var(--accent-green);">Registrar gasto</a></p>
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- Transacciones recientes -->
+    <div class="card animate-in" style="padding:1.5rem;">
+      <div class="d-flex justify-between align-center mb-2">
+        <div class="card-title" style="font-size: 0.95rem; color: var(--text-primary); text-transform:uppercase; font-weight:700; margin-bottom: 0; letter-spacing:0.05em;">💳 Últimas Transacciones</div>
+        <a href="{% url 'finances:dashboard' %}" class="btn btn-secondary btn-sm" style="border-radius:1rem;">Ver todas →</a>
+      </div>
+      {% if recent_transactions %}
+      <div class="table-wrapper" style="background:var(--bg-primary);">
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Descripción</th>
+              <th>Categoría</th>
+              <th style="text-align:right">Monto</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for t in recent_transactions %}
+            <tr>
+              <td class="text-sm">{{ t.date|date:"d/m" }}</td>
+              <td class="fw-600" style="color:var(--text-primary);">{{ t.description|truncatechars:40 }}</td>
+              <td>
+                {% if t.category %}
+                <span class="badge badge-gray">{{ t.category.icon }} {{ t.category.name }}</span>
+                {% else %}<span class="text-muted text-xs">—</span>{% endif %}
+              </td>
+              <td style="text-align:right;" class="fw-600 {% if t.transaction_type == 'gasto' %}amount-gasto{% else %}amount-ingreso{% endif %}">
+                {% if t.transaction_type == 'gasto' %}-{% else %}+{% endif %}${{ t.amount|floatformat:2 }}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="empty-state" style="padding:1rem;">
+        <p>Sin transacciones esta semana. <a href="{% url 'finances:dashboard' %}" style="color:var(--accent-green);">Registrar gasto</a></p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Columna Derecha (Listas apiladas) -->
+  <div class="card animate-in" style="padding:1.5rem; display: flex; flex-direction: column; gap: 2rem;">
+    
+    <!-- Objetivos del día -->
+    <div>
+      <div class="card-title" style="font-size: 0.85rem; color: var(--text-primary); text-transform:uppercase; font-weight:700; letter-spacing:0.05em; margin-bottom: 1rem;">🎯 Objetivos Pendientes</div>
+      {% if pending_objectives %}
+      <ul class="item-list">
+        {% for obj in pending_objectives %}
+        <li class="item-row" id="obj-row-{{ obj.id }}" style="background:var(--bg-primary); justify-content:space-between; margin-bottom:0.5rem; border-radius:var(--radius-md);">
+          <div class="d-flex align-center gap-1">
+            <input type="checkbox" onchange="toggleObjectiveStatus({{ obj.id }}, this.checked)" style="accent-color: var(--accent-green); width:1.1rem; height:1.1rem; cursor:pointer;" title="Marcar como completado" {% if obj.status == 'completado' %}checked{% endif %}>
+            <div>
+              <div class="fw-600 text-sm" style="{% if obj.status == 'completado' %}text-decoration: line-through; color:var(--text-muted);{% endif %}">{{ obj.title }}</div>
+              <div class="text-xs text-muted">{{ obj.get_category_display }}</div>
+            </div>
+          </div>
+          <span class="badge {% if obj.status == 'en_progreso' %}badge-blue{% else %}badge-gray{% endif %}" id="obj-badge-{{ obj.id }}">
+            {{ obj.get_status_display }}
+          </span>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <div class="empty-state" style="padding:1rem;">
+        <p>¡Sin objetivos pendientes!</p>
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- Tareas UNIEM -->
+    <div>
+      <div class="card-title" style="font-size: 0.85rem; color: var(--text-primary); text-transform:uppercase; font-weight:700; letter-spacing:0.05em; margin-bottom: 1rem;">🏛️ Tareas UNIEM Activas</div>
+      {% if uniem_tasks %}
+      <ul class="item-list">
+        {% for task in uniem_tasks %}
+        <li class="item-row" style="background:var(--bg-primary); margin-bottom:0.5rem; border-radius:var(--radius-md);">
+          <div class="item-dot" style="background:{% if task.priority == 'alta' %}var(--accent-red){% elif task.priority == 'media' %}var(--accent-amber){% else %}var(--accent-green){% endif %};"></div>
+          <div style="flex:1">
+            <div class="fw-600 text-sm">{{ task.title }}</div>
+            <div class="text-xs text-muted">{{ task.project.name }}</div>
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <div class="empty-state" style="padding:1rem;">
+        <p>No hay tareas activas.</p>
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- Google Calendar -->
+    <div>
+      <div class="card-title" style="font-size: 0.85rem; color: var(--text-primary); text-transform:uppercase; font-weight:700; letter-spacing:0.05em; margin-bottom: 1rem;">📅 Horario (Calendar)</div>
+      {% if calendar_events %}
+      <ul class="item-list">
+        {% for event in calendar_events %}
+        <li class="item-row" style="background:var(--bg-primary); padding:0.6rem 0.8rem; margin-bottom:0.5rem; border-radius:var(--radius-md);">
+          <div style="flex:1">
+            <div class="fw-600 text-sm" style="line-height:1.2;">
+              {% if event.url %}<a href="{{ event.url }}" target="_blank" style="color:inherit;text-decoration:none;">{{ event.title }}</a>{% else %}{{ event.title }}{% endif %}
+            </div>
+          </div>
+          <div class="text-xs fw-600 text-muted" style="text-align:right;">
+            {% if event.is_all_day %}Día entero{% elif event.start %}{{ event.start|date:"H:i" }}{% else %}{{ event.start_raw }}{% endif %}
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <div class="empty-state" style="padding:1rem;">
+        <p>Día libre</p>
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- Próximas entregas -->
+    <div>
+      <div class="card-title" style="font-size: 0.85rem; color: var(--text-primary); text-transform:uppercase; font-weight:700; letter-spacing:0.05em; margin-bottom: 1rem;">🎓 Próximas Entregas Académicas</div>
+      {% if upcoming_assignments %}
+      <ul class="item-list">
+        {% for a in upcoming_assignments %}
+        <li class="item-row" style="background:var(--bg-primary); margin-bottom:0.5rem; border-radius:var(--radius-md);">
+          <span style="font-size:1.1rem;">{{ a.get_assignment_type_display|slice:":2" }}</span>
+          <div style="flex:1">
+            <div class="fw-600 text-sm">{{ a.title }}</div>
+            <div class="text-xs text-muted">{{ a.subject.code }}</div>
+          </div>
+          <div style="text-align:right">
+            <div class="text-xs fw-600" style="color:var(--accent-amber);">{{ a.due_date|date:"d/m H:i" }}</div>
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <div class="empty-state" style="padding:1rem;">
+        <p>No hay entregas próximas.</p>
+      </div>
+      {% endif %}
+    </div>
+
+  </div>
+
+</div>
+
+<!-- Modal: Wellness AI Insights -->
+<div class="modal-overlay" id="wellness-ai-modal">
+  <div class="modal" style="max-width:500px;">
+    <div class="modal-header">
+      <span class="modal-title">✨ Análisis Integral del Rendimiento</span>
+      <button class="btn btn-icon btn-secondary" onclick="toggleModal('wellness-ai-modal')">✕</button>
+    </div>
+    <div id="wellness-ai-content" style="padding:1rem 0; color:var(--text-secondary); line-height:1.6;">
+      <div style="text-align:center; padding: 2rem;">
+        <div class="spinner" style="font-size:2rem; margin-bottom:1rem; animation: spin 1s linear infinite;">⏳</div>
+        <p>Gemini está revisando todos tus frentes...</p>
+      </div>
+    </div>
+    <div class="d-flex gap-1" style="justify-content:flex-end; margin-top:1rem;">
+      <button type="button" class="btn btn-secondary" onclick="toggleModal('wellness-ai-modal')">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<style>
+@keyframes spin { 100% { transform: rotate(360deg); } }
+#wellness-ai-content strong { color: var(--text-primary); }
+#wellness-ai-content p { margin-bottom: 0.75rem; }
+#wellness-ai-content ul { padding-left: 1.5rem; margin-bottom: 1rem; }
+#wellness-ai-content li { margin-bottom: 0.5rem; }
+</style>
+
+<form id="obj-status-form" style="display:none;" method="post" action="{% url 'wellness:objectives' %}">
+  {% csrf_token %}
+  <input type="hidden" name="action" value="update_status">
+  <input type="hidden" name="obj_id" id="status-obj-id">
+  <input type="hidden" name="status" id="status-val">
+</form>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+function toggleObjectiveStatus(id, checked) {
+  const form = document.getElementById('obj-status-form');
+  document.getElementById('status-obj-id').value = id;
+  document.getElementById('status-val').value = checked ? 'completado' : 'pendiente';
+  
+  const formData = new FormData(form);
+  
+  fetch(form.action, {
+    method: 'POST',
+    body: formData,
+    headers: { 'X-Requested-With': 'XMLHttpRequest' }
+  })
+  .then(response => response.json())
+  .then(data => {
+    if (data.success) {
+      const row = document.getElementById(`obj-row-${id}`);
+      const title = row.querySelector('.fw-600');
+      const badge = document.getElementById(`obj-badge-${id}`);
+      
+      if (checked) {
+        title.style.textDecoration = 'line-through';
+        title.style.color = 'var(--text-muted)';
+        if(badge) {
+          badge.className = 'badge badge-gray';
+          badge.textContent = 'Completado';
+        }
+      } else {
+        title.style.textDecoration = 'none';
+        title.style.color = 'var(--text-primary)';
+        if(badge) {
+          badge.className = 'badge badge-blue';
+          badge.textContent = 'En progreso';
+        }
+      }
+    }
+  })
+  .catch(err => console.error('Error toggling objective:', err));
+}
+</script>
+<script>
+function getWellnessAiInsights() {
+  toggleModal('wellness-ai-modal');
+  const content = document.getElementById('wellness-ai-content');
+  content.innerHTML = '<div style="text-align:center; padding: 2rem;"><div class="spinner" style="font-size:2rem; margin-bottom:1rem; display:inline-block; animation: spin 1s linear infinite;">⏳</div><div style="background: linear-gradient(135deg, #a78bfa, #4f8ef7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight:bold;">Analizando tu bienestar holístico...</div></div>';
+  
+  fetch("{% url 'wellness:ai_insights' %}")
+    .then(res => res.json())
+    .then(data => {
+      if(data.error) {
+        content.innerHTML = `<div class="empty-state" style="padding:1rem; border-color:var(--accent-red); color:var(--accent-red);"><p>${data.error}</p></div>`;
+      } else {
+        content.innerHTML = data.insights;
+      }
+    })
+    .catch(err => {
+      content.innerHTML = `<p style="color:var(--accent-red);">Hubo un error al conectar con la IA.</p>`;
+    });
+}
+function toggleModal(modalId) {
+  const m = document.getElementById(modalId);
+  if(m) {
+    if(m.style.display === 'flex' || m.classList.contains('open')) {
+      m.style.display = 'none';
+      m.classList.remove('open');
+    } else {
+      m.style.display = 'flex';
+      m.classList.add('open');
+    }
+  }
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+  Chart.defaults.color = '#94a3b8';
+  Chart.defaults.borderColor = 'rgba(255,255,255,0.06)';
+
+  {% if chart_data != '[]' %}
+  const donutCtx = document.getElementById('donutChart');
+  new Chart(donutCtx, {
+    type: 'doughnut',
+    data: {
+      labels: {{ chart_labels|safe }},
+      datasets: [{
+        data: {{ chart_data|safe }},
+        backgroundColor: {{ chart_colors|safe }},
+        borderWidth: 2,
+        borderColor: '#0f1526',
+        hoverBorderColor: '#1a2540',
+      }]
+    },
+    options: {
+      responsive: true,
+      cutout: '65%',
+      plugins: {
+        legend: {
+          position: 'bottom',
+          labels: { padding: 12, font: { size: 11, family: 'Inter' }, color: '#94a3b8' }
+        },
+        tooltip: {
+          callbacks: {
+            label: (ctx) => ` $${ctx.parsed.toLocaleString('es-MX', {minimumFractionDigits: 2})}`
+          }
+        }
+      }
+    }
+  });
+  {% endif %}
+</script>
+{% endblock %}
